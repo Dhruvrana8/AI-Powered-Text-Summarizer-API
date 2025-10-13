@@ -1,9 +1,7 @@
-from typing import Annotated
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Request
 from starlette import status
 from . import models
 from . import service
-from fastapi.security import OAuth2PasswordRequestForm
 from ..database.core import DbSession
 from ..rate_limiter import limiter
 

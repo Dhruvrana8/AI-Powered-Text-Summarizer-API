@@ -1,7 +1,8 @@
-from sqlalchemy import Column, String
+from sqlalchemy import Column, String, DateTime
 from sqlalchemy.dialects.postgresql import UUID
 import uuid
-from ..database.core import Base 
+from ..database.core import Base
+
 
 class User(Base):
     __tablename__ = 'users'
