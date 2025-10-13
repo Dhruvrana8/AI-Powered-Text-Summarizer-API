@@ -20,17 +20,17 @@ def get_user_by_id(db: Session, user_id: UUID) -> models.UserResponse:
 def change_password(db: Session, user_id: UUID, password_change: models.PasswordChange) -> None:
     try:
         user = get_user_by_id(db, user_id)
-        
+
         # Verify current password
         if not verify_password(password_change.current_password, user.password_hash):
             logging.warning(f"Invalid current password provided for user ID: {user_id}")
             raise InvalidPasswordError()
-        
+
         # Verify new passwords match
         if password_change.new_password != password_change.new_password_confirm:
             logging.warning(f"Password mismatch during change attempt for user ID: {user_id}")
             raise PasswordMismatchError()
-        
+
         # Update password
         user.password_hash = get_password_hash(password_change.new_password)
         db.commit()

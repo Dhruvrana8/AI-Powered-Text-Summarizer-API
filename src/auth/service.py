@@ -8,7 +8,7 @@ from jwt import PyJWTError
 from sqlalchemy.orm import Session
 from src.entities.user import User
 from . import models
-from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
+from fastapi.security import OAuth2PasswordBearer
 from ..exceptions import AuthenticationError
 import logging
 import os
