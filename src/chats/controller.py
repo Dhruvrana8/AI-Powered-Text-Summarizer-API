@@ -1,6 +1,6 @@
 from typing import List
 from fastapi import APIRouter
-
+from uuid import UUID
 from ..database.core import DbSession
 from . import models
 from . import service
@@ -23,10 +23,10 @@ def create_chat(current_user: CurrentUser, db: DbSession):
 
 
 @router.get("/{chat_id}", response_model=models.ChatResponse)
-def get_chat(chat_id: str, current_user: CurrentUser, db: DbSession):
+def get_chat(chat_id: UUID, current_user: CurrentUser, db: DbSession):
     return service.get_chat(db, chat_id, current_user.get_uuid())
 
 
 @router.delete("/{chat_id}", response_model=models.ChatResponse)
-def delete_chat(chat_id: str, current_user: CurrentUser, db: DbSession):
+def delete_chat(chat_id: UUID, current_user: CurrentUser, db: DbSession):
     return service.delete_chat(db, chat_id, current_user.get_uuid())

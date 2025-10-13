@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from datetime import datetime
+from uuid import UUID
 
 
 class MessageBase(BaseModel):
@@ -12,8 +13,8 @@ class MessageCreate(MessageBase):
 
 
 class MessageResponse(MessageBase):
-    id: int
-    chat_id: int
+    id: UUID
+    chat_id: UUID
     created_at: datetime
 
     class Config:

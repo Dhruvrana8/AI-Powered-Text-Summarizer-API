@@ -17,7 +17,7 @@ if not DATABASE_URL or DATABASE_URL.strip() == "":
 
 # For SQLite, check_same_thread=False is often required in FastAPI
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith(
-    "sqlite") else {}
+    "sqlite:") else {}
 
 engine = create_engine(DATABASE_URL, connect_args=connect_args)
 

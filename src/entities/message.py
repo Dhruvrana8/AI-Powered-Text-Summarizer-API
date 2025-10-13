@@ -19,7 +19,7 @@ class Message(Base):
     chat_id = Column(UUID(as_uuid=True), ForeignKey("chat.id"), nullable=False)
     sender = Column(Enum(SenderType), nullable=False)
     content = Column(String, nullable=False)
-    created_at = Column(DateTime(timezone=True), default=datetime.utcnow(), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=datetime.utcnow, nullable=False)
 
     # Relationship to chat
     chat = relationship("Chat", back_populates="messages")

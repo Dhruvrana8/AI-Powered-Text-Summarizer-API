@@ -19,9 +19,11 @@ def check_for_user(db: Session, user_id: UUID) -> UserResponse:
 
 def get_all_chats(db: Session, user_id: UUID) -> List[models.ChatResponse]:
     check_for_user(db, user_id)
-    chats = db.query(Chat).filter(Chat.user_id == user_id,
-                                  Chat.is_deleted == False).all()
-    return chats
+    return (
+        db.query(Chat)
+        .filter(Chat.user_id == user_id, Chat.is_deleted == False)
+        .all()
+    )
 
 
 def create_chat(db: Session, user_id: UUID) -> models.ChatResponse:
