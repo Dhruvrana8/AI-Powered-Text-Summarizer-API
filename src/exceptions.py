@@ -6,6 +6,11 @@ class UserError(HTTPException):
     pass
 
 
+class ChatError(HTTPException):
+    """Base exception for chat-related errors"""
+    pass
+
+
 class UserNotFoundError(UserError):
     def __init__(self, user_id=None):
         message = "User not found" if user_id is None else f"User with id {user_id} not found"
@@ -25,3 +30,9 @@ class PasswordMismatchError(UserError):
 class AuthenticationError(HTTPException):
     def __init__(self, message: str = "Could not validate user"):
         super().__init__(status_code=401, detail=message)
+
+
+class ChatNotFoundError(ChatError):
+    def __init__(self, chat_it=None):
+        message = "Chat not found" if chat_it is None else f"Chat with id {chat_it} not found"
+        super().__init__(status_code=404, detail=message)

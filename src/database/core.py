@@ -11,10 +11,15 @@ load_dotenv()
 """ You can add a DATABASE_URL environment variable to your .env file """
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-""" Or hard code SQLite here """
-# DATABASE_URL = "sqlite:///./todosapp.db"
+""" Provide a safe SQLite fallback for local development """
+if not DATABASE_URL or DATABASE_URL.strip() == "":
+    DATABASE_URL = "sqlite:///./app.db"
 
-engine = create_engine(DATABASE_URL)
+# For SQLite, check_same_thread=False is often required in FastAPI
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith(
+    "sqlite") else {}
+
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

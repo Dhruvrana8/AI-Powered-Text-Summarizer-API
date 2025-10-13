@@ -21,7 +21,7 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 ALGORITHM = os.getenv('ALGORITHM')
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
-oauth2_bearer = OAuth2PasswordBearer(tokenUrl='auth/token')
+oauth2_bearer = OAuth2PasswordBearer(tokenUrl='/auth/token')
 bcrypt_context = CryptContext(schemes=['bcrypt'], deprecated='auto')
 
 
@@ -84,7 +84,7 @@ def get_current_user(token: Annotated[str, Depends(oauth2_bearer)]) -> models.To
 CurrentUser = Annotated[models.TokenData, Depends(get_current_user)]
 
 
-def login_for_access_token(user_creds: models.UserLogin,db: Session) -> models.Token:
+def login_for_access_token(user_creds: models.UserLogin, db: Session) -> models.Token:
     user = authenticate_user(user_creds.username, user_creds.password, db)
     if not user:
         raise AuthenticationError()

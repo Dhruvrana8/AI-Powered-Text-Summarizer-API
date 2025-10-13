@@ -47,10 +47,10 @@ An interactive **FastAPI-based chat system** where users can chat with an **AI s
     ├── main.py
     ├── rate_limiter.py
     └── users
-        ├── init.py
-        ├── controller.py
-        ├── models.py
-        └── service.py
+      ├── init.py
+      ├── controller.py
+      ├── models.py
+      └── service.py
 
 ```
 ## ⚙️ Tech Stack
@@ -128,11 +128,11 @@ An interactive **FastAPI-based chat system** where users can chat with an **AI s
 
 ### 💬 **Chat Routes**
 | Method | Endpoint | Description | Status    |
-|--------|-----------|-------------|-------------|
-| `POST` | `/chats/` | Create a new chat ||
-| `GET` | `/chats/{user_id}` | Get all chats for a user ||
-| `GET` | `/chats/{chat_id}` | Get a single chat with messages ||
-| `DELETE` | `/chats/{chat_id}` | Delete a chat (cascade deletes messages) ||
+|--------|-----------|-------------|-----------|
+| `POST` | `/chats/` | Create a new chat | Completed |
+| `GET` | `/chats/{user_id}` | Get all chats for a user | Completed          |
+| `GET` | `/chats/{chat_id}` | Get a single chat with messages |   Completed        |
+| `DELETE` | `/chats/{chat_id}` | Delete a chat (cascade deletes messages) |Completed           |
 
 ---
 
