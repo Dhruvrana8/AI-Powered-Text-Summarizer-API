@@ -36,3 +36,8 @@ class ChatNotFoundError(ChatError):
     def __init__(self, chat_it=None):
         message = "Chat not found" if chat_it is None else f"Chat with id {chat_it} not found"
         super().__init__(status_code=404, detail=message)
+
+class InvalidSenderError(ChatError):
+    def __init__(self, chat_it=None):
+        message = f"The Sender can only be user or assistant"
+        super().__init__(status_code=404, detail=message)

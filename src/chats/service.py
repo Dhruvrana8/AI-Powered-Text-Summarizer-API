@@ -9,16 +9,7 @@ from uuid import UUID, uuid4
 from src.entities.chats import Chat
 
 
-def check_for_user(db: Session, user_id: UUID) -> UserResponse:
-    user = db.query(User).filter(User.id == user_id).first()
-    if not user:
-        logging.warning(f"User not found with ID: {user_id}")
-        raise UserNotFoundError(user_id)
-    return user
-
-
 def get_all_chats(db: Session, user_id: UUID) -> List[models.ChatResponse]:
-    check_for_user(db, user_id)
     return (
         db.query(Chat)
         .filter(Chat.user_id == user_id, Chat.is_deleted == False)
@@ -27,7 +18,6 @@ def get_all_chats(db: Session, user_id: UUID) -> List[models.ChatResponse]:
 
 
 def create_chat(db: Session, user_id: UUID) -> models.ChatResponse:
-    check_for_user(db, user_id)
     new_chat = Chat(id=uuid4(), user_id=user_id, title="New Chat")
     db.add(new_chat)
     db.commit()
@@ -36,7 +26,6 @@ def create_chat(db: Session, user_id: UUID) -> models.ChatResponse:
 
 
 def get_chat(db: Session, chat_id: UUID, user_id: UUID) -> models.ChatResponse:
-    check_for_user(db, user_id)
     chat = db.query(Chat).filter(Chat.id == chat_id,
                                  Chat.user_id == user_id, Chat.is_deleted == False).first()
     if not chat:
@@ -46,7 +35,6 @@ def get_chat(db: Session, chat_id: UUID, user_id: UUID) -> models.ChatResponse:
 
 
 def delete_chat(db: Session, chat_id: UUID, user_id: UUID) -> models.ChatResponse:
-    check_for_user(db, user_id)
     chat = db.query(Chat).filter(Chat.id == chat_id,
                                  Chat.user_id == user_id, Chat.is_deleted == False).first()
     if not chat:
