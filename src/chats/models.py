@@ -21,4 +21,4 @@ class ChatResponse(ChatBase):
     messages: Optional[List[MessageResponse]] = []  # Nested messages in chat
 
     class Config:
-        orm_mode = True
+        from_attributes = True
