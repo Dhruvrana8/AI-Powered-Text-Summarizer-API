@@ -39,5 +39,5 @@ class ChatNotFoundError(ChatError):
 
 class InvalidSenderError(ChatError):
     def __init__(self, chat_it=None):
-        message = f"The Sender can only be user or assistant"
-        super().__init__(status_code=404, detail=message)
+        message = "The Sender can only be user or assistant"
+        super().__init__(status_code=400, detail=message)

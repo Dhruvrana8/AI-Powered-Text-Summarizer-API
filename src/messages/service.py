@@ -27,12 +27,10 @@ def create_or_add_message(db: Session, chat_id: UUID, message: models.MessageBas
     # Just need to check if the user had send the sender type in some different format
     if not message.sender.islower():
         message.sender = message.sender.lower()
-    print("The sender of the message is {}".format(message.sender), SenderType.user.value)
-    print(message.sender != SenderType.user.value, message.sender != SenderType.assistant.value)
 
     # In Case the sender_type is not from the SenderType we need to raise the error
-    if message.sender != SenderType.user.value and message.sender != SenderType.assistant.value:
-        logging.warning("Message sender type is not user or assistant")
+    if message.sender not in [SenderType.user.value,SenderType.assistant.value]:
+        logging.warning(f"Message sender type ({message.sender}) is not user or assistant")
         raise InvalidSenderError
 
     # Convert Pydantic model to SQLAlchemy model
